@@ -86,4 +86,8 @@ testes/instala/roda.sh
 node testes/completo/semear.mjs && node testes/completo/acc.mjs
 ```
 
-The specification is in `SPEC.md` (Portuguese). Third-party licences: `LICENCAS.txt`.
+The specification is in `SPEC.md` (Portuguese).
+
+## Licence
+
+[MIT](LICENSE). Third-party parts (fonts, xterm.js, OpenCove icons) keep their own licences, listed in `LICENCAS.txt`.

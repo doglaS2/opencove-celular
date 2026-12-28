@@ -74,4 +74,8 @@ Quem entra nessa página controla os terminais do PC. Deixe só na sua rede Tail
 
 ## Testes
 
-Os comandos estão no [README em inglês](README.md#tests). A especificação está em `SPEC.md`. Licenças de terceiros: `LICENCAS.txt`.
+Os comandos estão no [README em inglês](README.md#tests). A especificação está em `SPEC.md`.
+
+## Licença
+
+[MIT](LICENSE). As partes de terceiros (fontes, xterm.js, ícones do OpenCove) mantêm as licenças delas, listadas em `LICENCAS.txt`.
