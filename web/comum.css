@@ -1,0 +1,58 @@
+/* Base da página. Cores do tema vidro:noite do OpenCove (geradas pela conta do próprio OpenCove). */
+
+@font-face { font-family: Caskaydia; src: url(caskaydia-Regular.woff2) format("woff2"); font-weight: 400; font-display: block; }
+@font-face { font-family: Caskaydia; src: url(caskaydia-Bold.woff2) format("woff2"); font-weight: 700; font-display: block; }
+/* Sinais que faltam na Caskaydia (gera-sinais.py; licenças em sinais-licencas.txt). */
+@font-face { font-family: Caskaydia; src: url(sinais-dejavu.woff2) format("woff2"); font-weight: 400; font-display: block; unicode-range: U+21AF, U+21B5, U+21BA, U+21BB, U+21E4, U+21E5, U+21E7, U+2303, U+2318, U+2605, U+2610, U+2612, U+26A0, U+2714, U+2717, U+2718, U+2722, U+2731, U+2732, U+2733, U+2734, U+2735, U+2736, U+2737, U+2738, U+2739, U+273A, U+273B, U+273C, U+273D, U+273E, U+273F, U+2740; }
+@font-face { font-family: Caskaydia; src: url(sinais-dejavu.woff2) format("woff2"); font-weight: 700; font-display: block; unicode-range: U+21AF, U+21B5, U+21BA, U+21BB, U+21E4, U+21E5, U+21E7, U+2303, U+2318, U+2605, U+2610, U+2612, U+26A0, U+2714, U+2717, U+2718, U+2722, U+2731, U+2732, U+2733, U+2734, U+2735, U+2736, U+2737, U+2738, U+2739, U+273A, U+273B, U+273C, U+273D, U+273E, U+273F, U+2740; }
+@font-face { font-family: Caskaydia; src: url(sinais-noto.woff2) format("woff2"); font-weight: 400; font-display: block; unicode-range: U+203B, U+2387, U+23BF, U+23F1, U+23F2, U+23F4, U+23F5, U+23F6, U+23F7, U+23F8, U+23FA, U+26C0, U+26C1, U+26F6, U+29C9; }
+@font-face { font-family: Caskaydia; src: url(sinais-noto.woff2) format("woff2"); font-weight: 700; font-display: block; unicode-range: U+203B, U+2387, U+23BF, U+23F1, U+23F2, U+23F4, U+23F5, U+23F6, U+23F7, U+23F8, U+23FA, U+26C0, U+26C1, U+26F6, U+29C9; }
+
+:root {
+  color-scheme: dark;
+  --fundo: #0b0b14;
+  --painel: #0f101a;
+  --painel-alto: #171823;
+  --linha: #2f303e;
+  --texto: #f1f2f9;
+  --texto-fraco: #a9abba;
+  --acento: #8697ef;
+  --esperando: #f2c50e;
+  --trabalhando: #bac8ff;
+  --erro: #f05653;
+  --azul: #53a0ff;
+  --roxo: #b97df7;
+  --verde: #37bb62;
+  --laranja: #ec7c0e;
+  --raio: 14px;
+  --fonte-terminal: Caskaydia, Menlo, monospace;
+  --topo-seguro: env(safe-area-inset-top, 0px);
+  --base-segura: env(safe-area-inset-bottom, 0px);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 15px/1.35 system-ui, -apple-system, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+button:focus-visible { outline: 2px solid var(--acento); outline-offset: -2px; }

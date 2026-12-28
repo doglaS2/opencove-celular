@@ -1,0 +1,45 @@
+/* Estrutura da página: topo do canvas, gaveta, barra fixa nas telas largas e folha de nota. */
+
+#app { position: fixed; top: 0; left: 0; right: 0; height: 100%; display: flex; padding: 0 env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px); background: var(--fundo); }
+#principal { position: relative; flex: 1; min-width: 0; display: flex; }
+#tela-canvas { display: flex; flex: 1; min-width: 0; flex-direction: column; }
+#tela-canvas.coberta { visibility: hidden; }
+#terminal { position: absolute; inset: 0; display: flex; flex-direction: column; background: #11121c; }
+
+#barra-fixa { display: none; }
+.larga #barra-fixa { display: block; flex: 0 0 332px; width: 332px; min-width: 0; min-height: 0; border-right: 1px solid var(--linha); }
+.larga .botao-menu { display: none; }
+
+#topo { padding-top: var(--topo-seguro); border-bottom: 1px solid var(--linha); background: var(--painel); }
+.topo-linha { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 4px 12px 4px 4px; }
+.larga .topo-linha { padding-left: 14px; }
+.topo-linha h1 { flex: 1; min-width: 0; margin: 0; overflow: hidden; font-size: 17px; text-overflow: ellipsis; white-space: nowrap; }
+.topo-selo { display: flex; }
+#topo { position: relative; z-index: 2; }
+/* Por cima do canvas: aparecer e sumir não muda a altura dele (nem a posição das janelas). */
+.aviso { position: absolute; top: 100%; left: 8px; right: 8px; margin: 8px 0 0; padding: 8px 12px; border: 1px solid #5a4a12; border-radius: 10px; background: #221d0c; color: #edc749; font-size: 13px; pointer-events: none; }
+
+.botao-menu { position: relative; display: grid; flex: none; place-items: center; width: 48px; height: 44px; }
+.riscos, .riscos::before, .riscos::after { width: 18px; height: 2px; background: var(--texto); }
+.riscos { position: relative; }
+.riscos::before, .riscos::after { content: ''; position: absolute; left: 0; }
+.riscos::before { top: -6px; }
+.riscos::after { top: 6px; }
+.botao-menu .contador { top: 2px; right: 0; }
+
+#gaveta { position: absolute; inset: 0; z-index: 20; background: rgb(3 4 10 / 0.6); touch-action: none; }
+#gaveta-painel { width: min(360px, calc(100% - 48px)); height: 100%; border-right: 1px solid var(--linha); box-shadow: 0 0 40px rgb(0 0 0 / 0.5); animation: gaveta 180ms ease-out; }
+@keyframes gaveta { from { transform: translateX(-24px); opacity: 0; } }
+
+.crescer { position: absolute; inset: 0; z-index: 10; transform-origin: 0 0; background: #11121c; border: 1px solid rgb(241 242 249 / 0.14); border-radius: var(--raio); pointer-events: none; }
+
+.folha-fundo { position: absolute; inset: 0; z-index: 30; display: flex; align-items: flex-end; justify-content: center; background: rgb(3 4 10 / 0.6); }
+.folha { display: flex; flex-direction: column; width: min(640px, 100%); max-height: calc(100% - var(--topo-seguro) - 24px); border: 1px solid var(--linha); border-radius: 18px 18px 0 0; background: var(--painel-alto); }
+.folha header { display: flex; align-items: center; gap: 12px; padding: 10px 8px 6px 18px; }
+.folha h2 { flex: 1; min-width: 0; margin: 0; overflow: hidden; font-size: 17px; text-overflow: ellipsis; white-space: nowrap; }
+.folha header button { min-width: 72px; height: 44px; color: var(--acento); font-weight: 600; }
+.folha-texto { overflow-y: auto; overscroll-behavior: contain; padding: 6px 18px calc(var(--base-segura) + 24px); font-size: 16px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: break-word; user-select: text; -webkit-user-select: text; }
+
+@media (prefers-reduced-motion: reduce) {
+  #gaveta-painel { animation: none; }
+}

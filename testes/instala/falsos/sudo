@@ -1,0 +1,2 @@
+#!/bin/bash
+echo "sudo $*" >>"$FAKE/chamadas"; exit 1

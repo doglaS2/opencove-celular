@@ -1,0 +1,5 @@
+#!/bin/bash
+# Fake: logs the URL and fails when FALHA names a piece of it.
+echo "curl ${!#}" >>"$FAKE/chamadas"
+[[ ${FALHA-} == "curl "* && ${!#} == *"${FALHA#curl }"* ]] && exit 22
+exit 0

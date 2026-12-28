@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="OpenCove">
+<title>OpenCove</title>
+<link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="stylesheet" href="xterm.css">
+<link rel="stylesheet" href="comum.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="barra.css">
+<link rel="stylesheet" href="canvas.css">
+<link rel="stylesheet" href="terminal.css">
+<link rel="stylesheet" href="digitar.css">
+<script src="xterm.js" defer></script>
+<script src="addon-unicode11.js" defer></script>
+<script src="app.js" type="module"></script>
+</head>
+<body>
+<div id="app">
+  <aside id="barra-fixa"></aside>
+  <div id="principal">
+    <section id="tela-canvas" aria-label="Canvas">
+      <header id="topo"></header>
+      <div id="canvas"></div>
+    </section>
+    <section id="terminal" hidden></section>
+  </div>
+  <div id="gaveta" hidden>
+    <div id="gaveta-painel" role="dialog" aria-modal="true" aria-label="Projetos"></div>
+  </div>
+</div>
+</body>
+</html>

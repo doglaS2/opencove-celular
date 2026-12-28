@@ -1,0 +1,18 @@
+#!/bin/bash
+# Fake: logs the call. For the system unit it runs the unit's own ExecStart/Reload/Stop, so the rule really loads.
+echo "systemctl $*" >>"$FAKE/chamadas"
+usuario=; [ "$1" = --user ] && { usuario=1; shift; }
+verbo=$1; shift; [ "${1-}" = -q ] || [ "${1-}" = --now ] && shift
+[ "${FALHA-}" = "systemctl $verbo" ] && exit 1
+if [ -n "$usuario" ]; then exit 0; fi
+S=/etc/systemd/system/opencove-porta.service
+roda() { local c; c=$(sed -n "s/^$1=//p" "$S"); $c; }
+case $verbo in
+  daemon-reload) ;;
+  enable) : >"$FAKE/enabled" ;;
+  reload-or-restart) if [ -e "$FAKE/active" ]; then roda ExecReload; else roda ExecStart && : >"$FAKE/active"; fi ;;
+  disable) [ -e "$FAKE/active" ] && roda ExecStop; rm -f "$FAKE/active" "$FAKE/enabled" ;;
+  is-enabled) [ -e "$FAKE/enabled" ] ;;
+  is-active) [ -e "$FAKE/active" ] ;;
+  *) echo "verbo inesperado: $verbo" >&2; exit 64 ;;
+esac

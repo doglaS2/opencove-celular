@@ -1,0 +1,20 @@
+#!/bin/bash
+# Fake: keeps the serve configuration in $FAKE/serve.json and accepts only the three commands the script may use.
+echo "tailscale $*" >>"$FAKE/chamadas"
+[ "${FALHA-}" = "tailscale $2" ] && exit 1
+muda() { /usr/bin/python3 -I - "$FAKE/serve.json" "$1" <<'PY'
+import json, sys
+f, alvo = sys.argv[1:]
+c = json.load(open(f))
+h = c["Web"]["pc.exemplo.ts.net:443"]["Handlers"]
+if alvo: h["/celular"] = {"Proxy": alvo}
+else: del h["/celular"]
+json.dump(c, open(f, "w"))
+PY
+}
+case "$*" in
+  "serve status --json") cat "$FAKE/serve.json" ;;
+  "serve --bg --set-path=/celular http://127.0.0.1:4789/celular") muda "${!#}" ;;
+  "serve --https=443 --set-path=/celular off") muda "" ;;
+  *) echo "comando inesperado: tailscale $*" >&2; exit 64 ;;
+esac

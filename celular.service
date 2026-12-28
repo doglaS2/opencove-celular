@@ -1,0 +1,17 @@
+[Unit]
+Description=Phone page for OpenCove (127.0.0.1:4789)
+
+[Service]
+ExecStart=/usr/bin/python3 -I %h/.local/share/celular/servidor.py
+Restart=on-failure
+RestartSec=2
+# ~/.local/state/celular, only for the owner
+StateDirectory=celular
+StateDirectoryMode=0700
+UMask=0077
+# on SIGTERM the helper gives the terminals their sizes back (up to 5 s)
+KillSignal=SIGTERM
+TimeoutStopSec=10
+
+[Install]
+WantedBy=default.target

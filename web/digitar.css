@@ -1,0 +1,45 @@
+/* Barra de teclas e campo de texto. */
+.digitar { flex: none; background: var(--painel); border-top: 1px solid var(--linha); padding-bottom: var(--base-segura); }
+.term.teclado .digitar { padding-bottom: 0; }
+.teclas { display: grid; gap: 4px; padding: 4px 4px 0; }
+.teclas-fixas { grid-template-columns: repeat(7, 1fr); }
+.teclas-extras { grid-template-columns: repeat(6, 1fr); }
+.teclas-extras .larga { grid-column: span 2; }
+.term .digitar .tecla {
+  height: 44px; min-width: 0; padding: 0; border-radius: var(--raio); background: var(--painel-alto);
+  font: 15px var(--fonte-terminal), system-ui, sans-serif; white-space: nowrap;
+  user-select: none; -webkit-user-select: none; touch-action: manipulation;
+}
+.term .digitar .tecla.apertada, .term .digitar .tecla.ligada { background: var(--linha); }
+.digitar form { display: flex; align-items: flex-end; gap: 6px; padding: 4px 4px 6px; }
+.digitar textarea {
+  flex: 1; min-width: 0; min-height: 44px; max-height: 112px; resize: none; padding: 10px 12px;
+  font: 16px/22px system-ui, sans-serif; color: var(--texto); background: var(--fundo);
+  border: 1px solid var(--linha); border-radius: var(--raio); user-select: text; -webkit-user-select: text;
+}
+.digitar textarea:focus { outline: none; border-color: var(--acento); }
+.term .digitar .enviar { flex: none; height: 44px; padding: 0 16px; border-radius: var(--raio); background: var(--acento); color: var(--fundo); font-weight: 700; font-size: 15px; }
+.term .digitar .enviar:disabled { opacity: .35; }
+.digitar-aviso { padding: 6px 10px 0; color: var(--esperando); font-size: 14px; line-height: 19px; }
+.digitar-confirma { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 8px 2px; font-size: 14px; }
+.digitar-confirma span { flex: 1 1 100%; color: var(--esperando); }
+.term .digitar .digitar-confirma .tecla { flex: 1; }
+
+.teclas-caixa { display: contents; }
+
+/* Deitado: teclas e campo na mesma linha, para sobrar altura. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .digitar-base { display: flex; flex-wrap: wrap; align-items: flex-end; }
+  .digitar-base .teclas-extras { flex: 1 1 100%; }
+  .digitar-base .teclas-fixas { flex: none; width: 360px; padding: 4px 0 6px 4px; }
+  .digitar-base form { flex: 1; min-width: 0; }
+  .teclas-extras { grid-template-columns: repeat(12, 1fr); }
+}
+
+/* Deitado com o teclado e as duas linhas abertas: uma linha só, que rola para o lado. */
+.term.apertado .digitar.aberta .teclas-caixa {
+  display: flex; flex: 0 1 60%; min-width: 0; gap: 4px; padding: 4px 4px 6px; overflow-x: auto; scrollbar-width: none;
+}
+.term.apertado .digitar.aberta .teclas { display: contents; }
+.term.apertado .digitar.aberta .tecla { flex: none; width: 58px; }
+.term.apertado .digitar.aberta .tecla.larga { width: 92px; }

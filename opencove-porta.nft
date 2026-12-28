@@ -1,0 +1,10 @@
+# Port 4788 (OpenCove Web UI) answers only on loopback, which is what tailscale serve uses. IPv4 and IPv6.
+# The first two lines make loading it again replace the table instead of adding a second rule.
+table inet opencove
+delete table inet opencove
+table inet opencove {
+	chain entrada {
+		type filter hook input priority filter; policy accept;
+		tcp dport 4788 iifname != "lo" counter drop
+	}
+}

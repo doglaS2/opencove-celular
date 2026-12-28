@@ -1,0 +1,10 @@
+@font-face { font-family: Caskaydia; src: url(caskaydia-Regular.woff2) format('woff2'); }
+@font-face { font-family: Caskaydia; font-weight: 700; src: url(caskaydia-Bold.woff2) format('woff2'); }
+:root {
+  --fundo: #0d1218; --painel: #121a22; --painel-alto: #1a2430; --linha: #2a3644; --texto: #e4eaf0; --texto-fraco: #93a1b0;
+  --acento: #5ed6be; --esperando: #f2b84b; --trabalhando: #5ed6be; --erro: #ef6f6c;
+  --azul: #6aa7ff; --roxo: #b18cff; --verde: #63d08a; --laranja: #f0975a; --raio: 8px;
+  --fonte-terminal: Caskaydia; --topo-seguro: env(safe-area-inset-top, 0px); --base-segura: env(safe-area-inset-bottom, 0px);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--fundo); color: var(--texto); font: 15px system-ui, sans-serif; }

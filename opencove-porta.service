@@ -1,0 +1,16 @@
+[Unit]
+Description=Close OpenCove's Web UI port to the network
+DefaultDependencies=no
+Wants=network-pre.target
+Before=network-pre.target shutdown.target
+Conflicts=shutdown.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nft -f /etc/opencove-porta.nft
+ExecReload=/usr/sbin/nft -f /etc/opencove-porta.nft
+ExecStop=/usr/sbin/nft delete table inet opencove
+
+[Install]
+WantedBy=sysinit.target
